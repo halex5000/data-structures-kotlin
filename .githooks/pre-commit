@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fast pre-commit checks to keep the repo clean.
+set -euo pipefail
+
+if [ -x "./gradlew" ]; then
+  ./gradlew -q ktlintCheck || {
+    echo "\n❌ ktlintCheck failed. Run ./gradlew ktlintFormat to fix." >&2
+    exit 1
+  }
+  ./gradlew -q test || {
+    echo "\n❌ Tests failed. Fix before committing." >&2
+    exit 1
+  }
+else
+  echo "ℹ️ Gradle wrapper not found; skipping ktlint and tests." >&2
+fi
+
+exit 0
+
